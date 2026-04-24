@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent | AI Face Attendance System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <i class="fa-solid fa-cube logo-icon"></i>
+                <span class="logo-text">Agent</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item"><a href="index.html" class="nav-link active"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-video"></i><span>Live Attendance</span></a></li>
+                <li class="nav-item"><a href="users.html" class="nav-link"><i class="fa-solid fa-user-plus"></i><span>Register User</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i><span>Attendance Logs</span></a></li>
+                <li class="nav-item"><a href="analytics.html" class="nav-link"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a></li>
+                <li class="nav-item"><a href="reports.html" class="nav-link"><i class="fa-solid fa-file-export"></i><span>Reports</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            </ul>
+
+            <div style="margin-top: auto;">
+                <a href="login.html" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="welcome-msg">
+                    <h1>Real-time Monitoring</h1>
+                    <p>Live AI recognition dashboard for Agent system.</p>
+                </div>
+                <div class="header-actions">
+                    <div id="camera-status" class="status-badge"><i class="fa-solid fa-circle"></i>Camera Active</div>
+                    <div class="status-badge"><i class="fa-solid fa-bolt"></i>AI Engine: VGG-Face</div>
+                    <div id="live-clock" style="font-weight: 600; font-size: 0.95rem;">--:--:--</div>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=5c6fff&color=fff" class="avatar" alt="Admin">
+                </div>
+            </header>
+
+            <!-- Stats Section -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-value" id="stat-total-users">0</div>
+                    <div class="stat-label">Total Registered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #00ff7f; background: rgba(0,255,127,0.1);"><i class="fa-solid fa-user-check"></i></div>
+                    <div class="stat-value" id="stat-present-today">0</div>
+                    <div class="stat-label">Present Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #ff453a; background: rgba(255,69,58,0.1);"><i class="fa-solid fa-user-xmark"></i></div>
+                    <div class="stat-value" id="stat-absent-today">0</div>
+                    <div class="stat-label">Absent Today</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #ffcc00; background: rgba(255,204,0,0.1);"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="stat-value" id="stat-unknown-alerts">0</div>
+                    <div class="stat-label">Unknown Alerts</div>
+                </div>
+            </section>
+
+            <!-- Monitoring Grid -->
+            <section class="monitoring-grid">
+                <!-- Live Video Feed -->
+                <div class="feed-card">
+                    <div class="card-header">
+                        <span class="card-title"><i class="fa-solid fa-eye" style="margin-right: 8px;"></i>System Monitor</span>
+                        <div style="display: flex; gap: 10px;">
+                            <span class="status-badge" style="background: rgba(92,111,255,0.1); border:none;">FPS: 24</span>
+                            <i class="fa-solid fa-expand" style="cursor: pointer; opacity: 0.7;"></i>
+                        </div>
+                    </div>
+                    <div class="live-feed">
+                        <img id="video-stream" src="/video_feed" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&auto=format&fit=crop&q=60'; this.classList.add('stream-error');">
+                        <div class="feed-overlay">
+                            <div class="scan-line"></div>
+                        </div>
+                        <div class="feed-info">
+                            <div class="status-badge" style="background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); border: none;">RECOGNIZING: ACTIVE</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="data-card">
+                    <div class="card-header" style="padding: 0 0 1rem 0;">
+                        <span class="card-title">Live Detections</span>
+                        <button class="btn btn-primary" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;">View All</button>
+                    </div>
+                    <div style="max-height: 480px; overflow-y: auto;">
+                        <table id="recent-logs-table">
+                            <thead>
+                                <tr>
+                                    <th>USER</th>
+                                    <th>TIME</th>
+                                    <th>ACCURACY</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Detections will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom Analytics Preview -->
+            <section class="data-card">
+                <div class="card-header" style="padding: 0 0 1.5rem 0;">
+                    <span class="card-title">Weekly Attendance Trend</span>
+                </div>
+                <canvas id="attendanceChart" height="80"></canvas>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

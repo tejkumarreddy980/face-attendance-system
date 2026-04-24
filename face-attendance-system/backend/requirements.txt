@@ -1,0 +1,10 @@
+flask
+flask-cors
+opencv-python
+deepface
+mediapipe
+numpy
+pandas
+fpdf
+werkzeug
+sqlite3

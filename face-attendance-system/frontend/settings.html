@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Agent AI System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .settings-card {
+            background: var(--card-glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+        }
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 2rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+        .form-group p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        .range-input {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+            appearance: none;
+            outline: none;
+        }
+        .range-input::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--primary);
+        }
+        .check-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.03);
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+        .toggle-switch {
+            width: 44px;
+            height: 24px;
+            background: #333;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .toggle-switch.active {
+            background: var(--primary);
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fdfdfd;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: 0.3s;
+        }
+        .toggle-switch.active::after {
+            left: 23px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <i class="fa-solid fa-cube logo-icon"></i>
+                <span class="logo-text">Agent</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li class="nav-item"><a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>Dashboard</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-video"></i><span>Live Attendance</span></a></li>
+                <li class="nav-item"><a href="users.html" class="nav-link"><i class="fa-solid fa-user-plus"></i><span>Register User</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i><span>Attendance Logs</span></a></li>
+                <li class="nav-item"><a href="analytics.html" class="nav-link"><i class="fa-solid fa-chart-line"></i><span>Analytics</span></a></li>
+                <li class="nav-item"><a href="reports.html" class="nav-link"><i class="fa-solid fa-file-export"></i><span>Reports</span></a></li>
+                <li class="nav-item"><a href="#" class="nav-link active"><i class="fa-solid fa-gear"></i><span>Settings</span></a></li>
+            </ul>
+
+            <div style="margin-top: auto;">
+                <a href="login.html" class="nav-link"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header>
+                <div class="welcome-msg">
+                    <h1>System Settings</h1>
+                    <p>Adjust AI thresholds, camera sources and admin preferences.</p>
+                </div>
+                <div class="header-actions">
+                    <div id="live-clock" style="font-weight: 600; font-size: 0.95rem;">--:--:--</div>
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=5c6fff&color=fff" class="avatar" alt="Admin">
+                </div>
+            </header>
+
+            <div class="settings-grid">
+                <!-- AI Engine Settings -->
+                <div class="settings-card">
+                    <h3 style="margin-bottom: 0.5rem;"><i class="fa-solid fa-robot" style="margin-right: 10px; color: var(--primary);"></i>AI Recognition</h3>
+                    <span class="card-subtitle">Global settings for the DeepFace model inference.</span>
+
+                    <div class="form-group">
+                        <label>Recognition Threshold (0.4)</label>
+                        <p>Lower values are more strict, higher values are more lenient.</p>
+                        <input type="range" class="range-input" min="0" max="1" step="0.05" value="0.4">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Camera Source</label>
+                        <p>ID or URL for the attendance video stream.</p>
+                        <input type="text" class="btn-outline" style="width: 100%; border-color: var(--glass-border); text-align: left; background: rgba(255,255,255,0.03);" value="0">
+                    </div>
+
+                    <div class="check-group">
+                        <div>
+                            <div style="font-weight: 600;">Enable Face Anti-Spoofing</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Confirm live human presence before marking.</div>
+                        </div>
+                        <div class="toggle-switch active"></div>
+                    </div>
+
+                    <div class="check-group">
+                        <div>
+                            <div style="font-weight: 600;">Low Light Optimization</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Adjust gamma for better recognition in dark.</div>
+                        </div>
+                        <div class="toggle-switch"></div>
+                    </div>
+                </div>
+
+                <!-- Admin & System -->
+                <div class="settings-card">
+                    <h3 style="margin-bottom: 0.5rem;"><i class="fa-solid fa-shield-halved" style="margin-right: 10px; color: var(--accent);"></i>Core & Security</h3>
+                    <span class="card-subtitle">Manage administrative access and database backups.</span>
+
+                    <div class="form-group">
+                        <label>Admin Username</label>
+                        <input type="text" class="btn-outline" style="width: 100%; border-color: var(--glass-border); text-align: left; background: rgba(255,255,255,0.03);" value="admin">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Change Password</label>
+                        <input type="password" class="btn-outline" style="width: 100%; border-color: var(--glass-border); text-align: left; background: rgba(255,255,255,0.03);" placeholder="Enter new password">
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button class="btn btn-primary" style="flex: 1;"><i class="fa-solid fa-rotate"></i> Sync System</button>
+                        <button class="btn-outline" style="flex: 1;"><i class="fa-solid fa-database"></i> Backup DB</button>
+                    </div>
+
+                    <div style="margin-top: 2rem; padding: 1.2rem; background: rgba(255,69,58,0.05); border: 1px solid rgba(255,69,58,0.1); border-radius: 12px;">
+                        <div style="color: #ff453a; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.5rem;">Danger Zone</div>
+                        <p style="font-size: 0.8rem; margin-bottom: 1rem;">Permanently wipe all attendance logs and user data.</p>
+                        <button class="btn" style="background: rgba(255,69,58,0.2); color: #ff453a; border: 1px solid #ff453a; width: 100%;">FACTORY RESET</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Simple toggle switch logic for UI feel
+        document.querySelectorAll('.toggle-switch').forEach(sw => {
+            sw.onclick = () => sw.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
